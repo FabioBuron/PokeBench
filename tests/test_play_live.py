@@ -393,6 +393,25 @@ class TestPlayLiveClient(unittest.TestCase):
             lines = log_path.read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(lines), 2)
 
+    def test_build_live_player_loads_pokebench_ref_checkpoint(self) -> None:
+        args_alias = self.play_live.parse_args(["--agent", "PokeBench-Ref"])
+        self.assertEqual(args_alias.agent, "PokeBench-Ref")
+
+        for spec, expected_name in (
+            ("PokeBench-Ref", "PokeBench-Ref"),
+            ("nn:models/PokeBench-Ref.pt", "nn:PokeBench-Ref.pt"),
+        ):
+            player = self.play_live.build_live_player(
+                agent_spec=spec,
+                account_configuration=self.play_live.AccountConfiguration("BotAcc", "pass"),
+                start_listening=False,
+            )
+            self.assertIsInstance(player, self.play_live.LiveNNPlayer)
+            self.assertEqual(player.agent_name, expected_name)
+            self.assertTrue(Path(player.checkpoint_path).is_file())
+            self.assertEqual(Path(player.checkpoint_path).name, "PokeBench-Ref.pt")
+            asyncio.run(self.play_live.cleanup_player(player))
+
 
 if __name__ == "__main__":
     unittest.main()

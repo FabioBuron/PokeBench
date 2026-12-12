@@ -1,6 +1,6 @@
 # PokeBench — Leaderboard Oficial (Pokémon Gen 1 Random Battles)
 
-- **Última actualización (UTC):** `2026-12-12T00:49:23.497568+00:00`
+- **Última actualización (UTC):** `2026-12-12T23:44:44.261837+00:00`
 - **Harness oficial:** `gen1-bench-2.0` (evaluaciones históricas `gen1-bench-1.0` archivadas en DuckDB y excluidas del ranking)
 - **Protocolo y tarifas:** [`benchmarks/protocol.md`](../benchmarks/protocol.md) · [`benchmarks/pricing.json`](../benchmarks/pricing.json) · [Histórico RL v1→v5](v5_ladder_results.md)
 

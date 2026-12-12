@@ -28,6 +28,7 @@ data/*
 
 # Trained model checkpoints
 models/*.pt
+!models/PokeBench-Ref.pt
 
 # Colab artifacts
 colab_artifacts/

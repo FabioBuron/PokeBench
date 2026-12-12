@@ -29,6 +29,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_BATTLE_FORMAT = "gen1randombattle"
 DEFAULT_LOG_OUT = "data/live_battles.jsonl"
 _REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_REF_CHECKPOINT = _REPO_ROOT / "models" / "PokeBench-Ref.pt"
 _NON_ALNUM_RE = re.compile(r"[^a-z0-9]")
 
 
@@ -291,6 +292,17 @@ def build_live_player(
         return LiveHeuristicPlayer(**common_kwargs)
     if spec == "random":
         return LiveRandomPlayer(**common_kwargs)
+    if spec.lower() == "pokebench-ref":
+        if not DEFAULT_REF_CHECKPOINT.is_file():
+            raise FileNotFoundError(f"Checkpoint not found: {DEFAULT_REF_CHECKPOINT}")
+        return LiveNNPlayer(
+            agent_name="PokeBench-Ref",
+            metrics_store=None,
+            checkpoint_path=str(DEFAULT_REF_CHECKPOINT),
+            deterministic=True,
+            device=device,
+            **common_kwargs,
+        )
     if spec.startswith("nn:"):
         ckpt_path = spec.removeprefix("nn:").strip()
         if not ckpt_path:
@@ -307,7 +319,7 @@ def build_live_player(
         )
 
     raise ValueError(
-        f"Unsupported agent '{agent_spec}'. Use 'nn:<path>', 'heuristic', or 'random'."
+        f"Unsupported agent '{agent_spec}'. Use 'PokeBench-Ref', 'nn:<path>', 'heuristic', or 'random'."
     )
 
 
@@ -447,7 +459,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--agent",
         type=str,
         required=True,
-        help="Agent specifier: 'nn:<checkpoint_path>', 'heuristic', or 'random'.",
+        help="Agent specifier: 'PokeBench-Ref', 'nn:<checkpoint_path>', 'heuristic', or 'random'.",
     )
     parser.add_argument(
         "--mode",

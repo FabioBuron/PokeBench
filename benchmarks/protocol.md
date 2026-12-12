@@ -18,7 +18,7 @@ Para evaluar modelos lingüísticos de forma justa, reproducible y con señal es
   2. Discriminar con alta resolución entre modelos gratuitos, generalistas y de razonamiento antes de enfrentarlos a agentes neuronales superhumanos.
 
 ### `PokeBench v2` — Hard Tier (`50` partidas vs `PokeBench-Ref`)
-- **Rival:** **`PokeBench-Ref`** ([`models/nn_v5_tiny.pt`](../models/nn_v5_tiny.pt), `107k params · 442 KB`, **`~3.0 ms/turno`** en CPU local, agente calibrador de techo).
+- **Rival:** **`PokeBench-Ref`** ([`models/PokeBench-Ref.pt`](../models/PokeBench-Ref.pt), `107k params · 442 KB`, **`~3.0 ms/turno`** en CPU local, agente calibrador de techo).
 - **Criterio de acceso (`tier: "auto"` vs `tier: "both"`):**
   1. **Modelos frontera declarados explícitamente:** configurados con `"tier": "both"` (o `--tier v2` / `--tier both`).
   2. **Promoción automática desde `v1`:** cualquier modelo configurado con `"tier": "auto"` que alcance **`>= 50.0 %` de win rate (`>= 25/50` victorias) en `PokeBench v1`** promociona automáticamente a disputar **`50` partidas en `PokeBench v2`**.
@@ -58,7 +58,7 @@ Todas las partidas se almacenan de forma **aditiva** en `data/benchmark.duckdb` 
 
 Para situar en una misma clasificación los agentes aleatorios, heurísticos, redes neuronales RL (`v2`–`v5`) y los LLMs:
 - Se parte de la matriz completa de 9 agentes (`150` partidas/par) en [`data/elo_tournament_v5_final.json`](../data/elo_tournament_v5_final.json).
-- Se añaden los resultados registrados en `data/benchmark.duckdb` de cada LLM frente a `heuristic` (`Gen1-Bench v1`) y/o `nn:nn_v5_tiny.pt` (`Gen1-Bench v2`).
+- Se añaden los resultados registrados en `data/benchmark.duckdb` de cada LLM frente a `heuristic` (`Gen1-Bench v1`) y/o `PokeBench-Ref` ([`models/PokeBench-Ref.pt`](../models/PokeBench-Ref.pt), histórico `nn:nn_v5_tiny.pt` en DuckDB) (`Gen1-Bench v2`).
 - Se ajusta el modelo Bradley-Terry (`fit_bradley_terry_elo`, `prior_win = 0.25`, ancla **`heuristic = 1500.0`**) junto con intervalos de confianza bootstrap al 95 % (`1,000` réplicas), guardando el resultado en `docs/llm_leaderboard.md` y `data/llm_suite_report.json`.
 
 ---

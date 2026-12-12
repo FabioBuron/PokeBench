@@ -55,9 +55,10 @@ DEFAULT_LEADERBOARD_PATH = _REPO_ROOT / "docs" / "llm_leaderboard.md"
 
 V1_OPPONENT_SPEC = "heuristic"
 V1_OPPONENT_NAME = "heuristic"
-V2_OPPONENT_SPEC = str(_REPO_ROOT / "models" / "nn_v5_tiny.pt")
+V2_OPPONENT_SPEC = str(_REPO_ROOT / "models" / "PokeBench-Ref.pt")
 V2_OPPONENT_NAME = "nn:nn_v5_tiny.pt"
 REF_AGENT_DISPLAY_NAME = "PokeBench-Ref"
+V2_OPPONENT_DB_NAMES = (V2_OPPONENT_NAME, "nn:PokeBench-Ref.pt", REF_AGENT_DISPLAY_NAME)
 OFFICIAL_CALIBRATION_AGENTS = frozenset({V2_OPPONENT_NAME, V1_OPPONENT_NAME, "random"})
 
 _NON_LLM_EXACT_NAMES = frozenset({"random", "heuristic"})
@@ -252,20 +253,28 @@ def query_tier_stats(
 ) -> dict[str, Any]:
     """Query completed battle and turn telemetry for ``(agent_name, opponent_name)``."""
     conn = store._require_conn()
+    opp_names = (
+        list(V2_OPPONENT_DB_NAMES)
+        if opponent_name in V2_OPPONENT_DB_NAMES
+        else [opponent_name]
+    )
+    placeholders = ", ".join("?" for _ in opp_names)
+    params = [agent_name, *opp_names]
+
     b_row = conn.execute(
-        """
+        f"""
         SELECT
             COUNT(*) AS total_battles,
             COALESCE(SUM(CASE WHEN won THEN 1 ELSE 0 END), 0) AS wins,
             COALESCE(AVG(my_remaining_pokemon - opponent_remaining_pokemon), 0.0) AS avg_margin
         FROM battles
-        WHERE agent_name = ? AND opponent_name = ?
+        WHERE agent_name = ? AND opponent_name IN ({placeholders})
         """,
-        [agent_name, opponent_name],
+        params,
     ).fetchone()
 
     t_row = conn.execute(
-        """
+        f"""
         SELECT
             COUNT(*) AS total_turns,
             COALESCE(AVG(t.latency_ms), 0.0) AS avg_latency_ms,
@@ -276,9 +285,9 @@ def query_tier_stats(
         INNER JOIN battles b
             ON t.battle_id = b.battle_id
             AND t.agent_name = b.agent_name
-        WHERE b.agent_name = ? AND b.opponent_name = ?
+        WHERE b.agent_name = ? AND b.opponent_name IN ({placeholders})
         """,
-        [agent_name, opponent_name],
+        params,
     ).fetchone()
 
     total_battles = int(b_row[0]) if b_row else 0
@@ -316,7 +325,7 @@ def query_ref_latency_ms(store: MetricsStore) -> float:
         """
         SELECT AVG(latency_ms)
         FROM turns
-        WHERE agent_name IN ('nn_v5_tiny', 'nn:nn_v5_tiny.pt')
+        WHERE agent_name IN ('nn_v5_tiny', 'nn:nn_v5_tiny.pt', 'nn:PokeBench-Ref.pt', 'PokeBench-Ref')
         """
     ).fetchone()
     if row and row[0] is not None:
@@ -337,10 +346,10 @@ def list_llm_agents_in_db(
         """
         SELECT DISTINCT agent_name
         FROM battles
-        WHERE opponent_name IN (?, ?)
+        WHERE opponent_name IN (?, ?, ?, ?)
         ORDER BY agent_name ASC
         """,
-        [V1_OPPONENT_NAME, V2_OPPONENT_NAME],
+        [V1_OPPONENT_NAME, *V2_OPPONENT_DB_NAMES],
     ).fetchall()
     agents: list[str] = []
     for (name,) in rows:
@@ -909,7 +918,7 @@ def compute_unified_elo(
                     {
                         "agent": display_name,
                         "db_agent": name,
-                        "model_ref": "models/nn_v5_tiny.pt",
+                        "model_ref": "models/PokeBench-Ref.pt",
                         "kind": kind,
                         "provider": "local-cpu",
                         "thinking": "—",
@@ -1303,7 +1312,7 @@ def write_report_and_leaderboard(
         "reference_agent": {
             "display_name": REF_AGENT_DISPLAY_NAME,
             "db_agent": V2_OPPONENT_NAME,
-            "model_ref": "models/nn_v5_tiny.pt",
+            "model_ref": "models/PokeBench-Ref.pt",
             "params": 107336,
             "size_kb": 442,
         },

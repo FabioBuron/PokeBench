@@ -7,7 +7,7 @@
     "PokeBench-Ref": {
       "display_name": "PokeBench-Ref (107k params · 442 KB)",
       "provider": "local-cpu",
-      "model_ref": "models/nn_v5_tiny.pt",
+      "model_ref": "models/PokeBench-Ref.pt",
       "input_per_1m_usd": 0.0,
       "cached_input_per_1m_usd": 0.0,
       "output_per_1m_usd": 0.0,

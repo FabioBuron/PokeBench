@@ -543,3 +543,36 @@ class TestRunLLMSuite(unittest.TestCase):
             pricing_entry=None,
         )
         self.assertIsNone(missing_cost["cost_per_100_games_usd"])
+
+    def test_v2_opponent_spec_uses_pokebench_ref_and_aggregates_db_aliases(self) -> None:
+        spec_path = Path(run_llm_suite.V2_OPPONENT_SPEC)
+        self.assertEqual(spec_path.name, "PokeBench-Ref.pt")
+        self.assertTrue(spec_path.is_file())
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = Path(tmpdir) / "bench.duckdb"
+            with MetricsStore(db_path) as store:
+                _seed_battles(
+                    store,
+                    agent_name="test-llm",
+                    opponent_name="nn:nn_v5_tiny.pt",
+                    wins=3,
+                    losses=2,
+                    prefix="legacy",
+                )
+                _seed_battles(
+                    store,
+                    agent_name="test-llm",
+                    opponent_name="nn:PokeBench-Ref.pt",
+                    wins=4,
+                    losses=1,
+                    prefix="newref",
+                )
+                stats = run_llm_suite.query_tier_stats(
+                    store,
+                    "test-llm",
+                    run_llm_suite.V2_OPPONENT_NAME,
+                )
+        self.assertEqual(stats["total_battles"], 10)
+        self.assertEqual(stats["wins"], 7)
+        self.assertEqual(stats["total_turns"], 10)
