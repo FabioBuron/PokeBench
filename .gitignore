@@ -33,5 +33,8 @@ models/*.pt
 # Colab artifacts
 colab_artifacts/
 
+# Local HyperFrames demo workspace
+/demo/
+
 # OS
 .DS_Store

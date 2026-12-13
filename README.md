@@ -6,6 +6,18 @@ Under strict Fair Play parity (`gen1-bench-2.0`), **`PokeBench-Ref`** reaches **
 
 ---
 
+## TL;DR
+
+[![Watch the 38s PokeBench Demo (with audio)](docs/demo/pokebench_demo_poster.png)](https://github.com/FabioBuron/poke-showdown-harness/releases/download/v2.0.0/pokebench-demo.mp4)
+
+**[▶ Watch / Download 38s Narrated Demo (1080p MP4)](https://github.com/FabioBuron/poke-showdown-harness/releases/download/v2.0.0/pokebench-demo.mp4)** · [HQ Master (13.6 MB)](https://github.com/FabioBuron/poke-showdown-harness/releases/download/v2.0.0/pokebench-demo-hq.mp4)
+
+- **Fair Play LLMs (`gen1-bench-2.0`):** `5,880` battles (`170k+` turns) where LLMs see only public `/randbats` move pools, deterministic Gen 1 math, and a `2,904`-token cached prefix — zero hidden state.
+- **Tiny NN vs. Frontier LLMs:** [`PokeBench-Ref`](models/PokeBench-Ref.pt) (`107k params · 442 KB`) reaches **`1790.0 Elo`**, beating the strongest evaluated LLMs **`90–94%`** of the time at **`$0.00`** API cost and **`~4,500x`** lower latency (`3.0 ms/turn`).
+- **Play Live Out of the Box:** [`models/PokeBench-Ref.pt`](models/PokeBench-Ref.pt) is bundled in the repo — clone and run `scripts/play_live.py --agent PokeBench-Ref` directly on `play.pokemonshowdown.com`.
+
+---
+
 ## Official PokeBench Leaderboard
 
 Unified Bradley-Terry ranking (`gen1-bench-2.0`, anchor `heuristic = 1500.0`) consolidated without historical duplicates (`gen1-bench-1.0` archived in DuckDB). Full per-tier tables in **[`docs/llm_leaderboard.md`](docs/llm_leaderboard.md)** and standard commercial rates in **[`benchmarks/pricing.json`](benchmarks/pricing.json)**.
