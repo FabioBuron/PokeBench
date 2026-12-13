@@ -10,7 +10,7 @@ Under strict Fair Play parity (`gen1-bench-2.0`), **`PokeBench-Ref`** reaches **
 
 https://github.com/user-attachments/assets/87c3fc5c-e8ab-4c9d-ab29-a2c83e29c4e7
 
-*38s narrated demo (1080p · with audio) — direct downloads:* [Web MP4 (4.6 MB)](https://github.com/FabioBuron/poke-showdown-harness/releases/download/v2.0.0/pokebench-demo-web.mp4) · [HQ Master (13.6 MB)](https://github.com/FabioBuron/poke-showdown-harness/releases/download/v2.0.0/pokebench-demo.mp4)
+*38s narrated demo (1080p · with audio) — direct downloads:* [Web MP4 (4.6 MB)](https://github.com/FabioBuron/PokeBench/releases/download/v2.0.0/pokebench-demo-web.mp4) · [HQ Master (13.6 MB)](https://github.com/FabioBuron/PokeBench/releases/download/v2.0.0/pokebench-demo.mp4)
 
 - **Fair Play LLMs (`gen1-bench-2.0`):** `5,880` battles (`170k+` turns) where LLMs see only public `/randbats` move pools, deterministic Gen 1 math, and a `2,904`-token cached prefix — zero hidden state.
 - **Tiny NN vs. Frontier LLMs:** [`PokeBench-Ref`](models/PokeBench-Ref.pt) (`107k params · 442 KB`) reaches **`1790.0 Elo`**, beating the strongest evaluated LLMs **`90–94%`** of the time at **`$0.00`** API cost and **`~4,500x`** lower latency (`3.0 ms/turn`).

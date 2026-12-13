@@ -2,7 +2,7 @@
 
 ## 1. Merge, Budget & Colab Shutdown Summary
 - **Branch Integration on `main`:**
-  - Merged `exp/overnight-goal` into `main` cleanly at [`c4f7db1`](https://github.com/FabioBuron/poke-showdown-harness/commit/c4f7db1) (`git diff c98932b..HEAD -- scripts/benchmark.py` empty).
+  - Merged `exp/overnight-goal` into `main` cleanly at [`c4f7db1`](https://github.com/FabioBuron/PokeBench/commit/c4f7db1) (`git diff c98932b..HEAD -- scripts/benchmark.py` empty).
   - Added `EnsemblePolicyNet` teacher support in [`scripts/pretrain_bc.py`](../scripts/pretrain_bc.py) & [`src/poke_harness/agents/nn_model.py`](../src/poke_harness/agents/nn_model.py) and extraction verification in [`scripts/extract_ensemble_member.py`](../scripts/extract_ensemble_member.py) at [`55058e6`](https://github.com/FabioBuron/poke-showdown-harness/commit/55058e6).
   - Extracted canonical single-model checkpoints from `models/nn_trans_overnight_best.pt`:
     - `models/nn_v5_medium.pt` (`member[0]`, `568,584` params, `max_abs_diff=0.0`)
